@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single x is an expression with one leaf. Every composite expression contains at least two leaves.",
+      "clause": "expression-syntax",
+      "conclusion": "Every permitted expression determines a tree, and each tree can be written as an expression by parenthesizing the two children at each operation.",
+      "definitions": "The constructors are a variable leaf, a binary sum and a binary product. Parentheses delimit subtrees, and leaves count occurrences of x.",
+      "dependencies": "KPTExpr and KPTExpr.leaves at Target.lean lines 4–13 implement the introduction's grammar and the occurrence count.",
+      "hypotheses": "The syntax is independent of the modulus and base. The unit assumption is used when representing a residue.",
+      "nonvacuity": "The leaf x and the sum x+x give concrete expressions, evaluated as s and s+s respectively.",
+      "quantifiers": "The grammar applies to every expression used at every admissible modulus and every base.",
+      "scope_and_credit": "Kumar, Peng and Tran define the expression grammar in §1, printed p. 1, lines 35–38. This grammar is used again in the modular setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r=0, the sum of m copies of s evaluates to zero and has a positive leaf count. The other residues likewise have positive-length representations.",
+      "clause": "residue-complexity",
+      "conclusion": "The infimum of the nonempty set of attainable natural leaf counts is the least number of occurrences of x needed to represent r at s.",
+      "definitions": "At each variable leaf, evaluation substitutes s. The two binary nodes evaluate in ZMod m by addition and multiplication. The set inside sInf records attainable leaf counts.",
+      "dependencies": "The definition uses KPTExpr.leaves and KPTExpr.eval at Target.lean lines 10–22. The unit observation in §4 ensures the defining set is nonempty.",
+      "hypotheses": "The manuscript assumes a unit s modulo m. The ranking clause supplies this assumption for the comparison bases, and oddness makes 2 a unit.",
+      "nonvacuity": "For any r, choose the representative of r times the inverse of s in {1,…,m}. Adding that many copies of s gives an expression for r.",
+      "quantifiers": "For each admissible modulus, for every unit base s and every residue r, the minimum ranges over expressions whose evaluation is r.",
+      "scope_and_credit": "The expression count comes from §1, printed p. 1, lines 27–38, and the modular unit observation is in §4, printed p. 28, lines 1414–1419.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and all nonunit residues participate in the maximum. The type ZMod m contains residue zero and the range is finite.",
+      "clause": "maximum-inefficiency",
+      "conclusion": "The result is E(m,s), the largest of the m complexity values for expressions evaluated at the fixed base s.",
+      "definitions": "Finset.univ enumerates the finite residue ring, and its natural-valued supremum calculates the maximum of kptComplexity s r.",
+      "dependencies": "Target.lean lines 21–25 compose the minimum leaf count with Finset.univ.sup and use the finite ZMod type supplied by Mathlib.",
+      "hypotheses": "The modulus is nonzero and finite. Both the base 2 and each comparison base are units, giving a defined minimum for each residue.",
+      "nonvacuity": "Each complexity is attained by a positive-length expression under the unit hypothesis. A nonempty finite set of these natural values has an attained maximum.",
+      "quantifiers": "For each admissible modulus and each relevant base, the supremum ranges over every residue r of ZMod m.",
+      "scope_and_credit": "Kumar, Peng and Tran define E(m,s) in §4, printed p. 28, lines 1428–1431, by taking the maximum over residue representatives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first modulus is 3. Modulus 1 has a single class, so its cardinal bound would hold trivially under the same convention.",
+      "clause": "odd-modulus",
+      "conclusion": "For every modulus in this domain, the residue 2 is an eligible unit base for the proposed comparison.",
+      "definitions": "ZMod m represents the residue ring. The Lean term (2 : ZMod m) is the residue represented by 2.",
+      "dependencies": "Target.lean lines 28–31 use the natural-number parity predicate and the ZMod numeral from Mathlib. No separate unit hypothesis for 2 is needed.",
+      "hypotheses": "Oddness gives gcd(2,m)=1. The lower bound 3 specifies the nontrivial positive odd moduli; it also implies the nonzero instance.",
+      "nonvacuity": "For m=3 and m=17 the modulus premises hold and the fixed residue 2 is a unit at both moduli.",
+      "quantifiers": "The target binds a natural modulus universally, with a nonzero instance and the premises 3 ≤ m and Odd m.",
+      "scope_and_credit": "Conjecture 4.4 in §4, printed p. 29, line 1467, gives the odd-modulus condition. The frozen text and the upstream claim explicitly select m ≥ 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A unit tied with base 2 lies outside the filter. Two distinct qualifying units that tie with each other each contribute separately.",
+      "clause": "individual-unit-ranking",
+      "conclusion": "The cardinality of the qualifying units is at most two. This is the positive conjecture under the individual-unit-base convention.",
+      "definitions": "The unit type (ZMod m)ˣ enumerates individual bases, each coerced to a residue for evaluation of kptInefficiency. Each qualifying unit contributes one to the count.",
+      "dependencies": "The predicate at Target.lean lines 28–31 depends on the frozen complexity and inefficiency definitions. The disproof is a separate submission that imports this target.",
+      "hypotheses": "A unit qualifies exactly when the inequality is strict in the direction E(m,2)<E(m,s). This comparison uses the same modulus and expression rules on both sides.",
+      "nonvacuity": "At modulus 3 the filter ranges over a finite unit group containing 2. At modulus 17 the fixed prior result exhibits three distinct qualifying units.",
+      "quantifiers": "For each admissible modulus, the filter considers every unit s simultaneously and imposes a single cardinality bound.",
+      "scope_and_credit": "The 2022 conjecture belongs to Kumar, Peng and Tran. The individual-unit convention is explicit in the archive and in TrureTuring claim at lines 101–105. TrureTuring result proves its negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "947c0dc06f102e0cac0a6996a19053fc6e741d3d036a3630da74b0ae2a01b782",
+  "repository": "lean4human/L4H-20261209-215208-12F6-KumarPengTranModularComplexityConjecture44",
+  "reviewer_operation": "site-review-hH5Jr7563aKSzZF7PDhkcjNIdrfc2GUve1xeWWW2BSY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README covers the complete individual-unit-base reading of Conjecture 4.4. Its expression grammar, minimum leaf count, maximum over residues, odd modulus and strict unit ranking each have a corresponding Lean fragment. The clause in the paper says “third most inefficient” and leaves ties implicit. The manuscript states its adopted convention in the definition paragraph and fixes m ≥ 3. The source conjecture is registered in the positive direction. The paper presents the coincidence at base 2 as a heuristic, and the adjacent guiding questions and Conjectures 4.1–4.3 are separate.",
+  "source_digest": "594e93a138dc5e8c32a8c71745c4eab47cf4d2887c05d41431407e00f084c131",
+  "target_id": "proposition"
+}
