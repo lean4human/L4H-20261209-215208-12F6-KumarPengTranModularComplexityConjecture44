@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215208-12F6-KumarPengTranModularComplexityConjecture44",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd natural number $m\\ge 3$, the conjecture asserts that at most two unit bases $s\\in(\\mathbb{Z}/m\\mathbb{Z})^\\times$ satisfy $E(m,2)<E(m,s)$. Thus base $2$ is among the three most inefficient individual unit bases.",
+          "title": "Kumar–Peng–Tran Conjecture 4.4 on the third-most inefficient base modulo odd m",
+          "value": "The conjecture ranks the inefficiency of the base 2 among unit bases in modular integer complexity."
+        },
+        "zh": {
+          "statement": "猜想断言，对每个奇数 $m\\ge 3$，至多有两个单位基 $s\\in(\\mathbb{Z}/m\\mathbb{Z})^\\times$ 满足 $E(m,2)<E(m,s)$。即按单位基逐个计数时，基 $2$ 位于低效度最高的三个基之中。",
+          "title": "Kumar–Peng–Tran 关于奇数模下第三低效基的猜想 4.4",
+          "value": "该猜想研究模整数复杂度中基 2 在各单位基之间的低效度排名。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aarya Kumar",
+          "Siyu Peng",
+          "Vincent Tran"
+        ],
+        "locator": "arXiv:2211.04379v1, Section 4, Conjecture 4.4, p. 29 (Section 4 definitions on p. 28)",
+        "path": "README.md",
+        "prior_credit": "The source presents this as Conjecture 4.4. The fixed TrureTuring declaration defines the same individual-unit-base claim and proves its negation at modulus 17: E(17,2) ≤ 6 while E(17,1), E(17,3), and E(17,16) are all greater than 6. This prior result is cited for the proof PR, while the registration retains the source’s conjecture classification.",
+        "revision": "c7c51f92fb9b24f180d7ce241bd35e282b3e1d3f",
+        "sha256": "594e93a138dc5e8c32a8c71745c4eab47cf4d2887c05d41431407e00f084c131"
+      },
+      "state": "preparing",
+      "target_digest": "a354de2e96a2cd722c791b4333a54e5e62d6900be58fa8a26e2c0a65b5d90029"
+    }
+  }
 }
