@@ -24,6 +24,30 @@
           "value": "该猜想研究模整数复杂度中基 2 在各单位基之间的低效度排名。"
         }
       },
+      "review": {
+        "boundary_cases": "The first allowed modulus is 3. A unit tied with base 2 is excluded by strict comparison. Distinct units above 2 are each counted, including units that tie with each other.",
+        "correspondence": {
+          "conclusion": "At most two unit bases have strictly greater inefficiency than base 2. The theorem to be admitted is the positive ranking proposition.",
+          "correspondence": "Lean uses a binary expression tree, natural leaf count, modular evaluation, a natural infimum over attainable counts, a finite supremum over residues and a cardinality bound on filtered units.",
+          "definitions": "An expression is formed from x by sums and products. Complexity minimizes the number of occurrences of x at the chosen unit base. Inefficiency is the maximum of those minima over the full residue ring.",
+          "hypotheses": "The modulus is any odd natural m at least three. This ensures finiteness and makes 2 a unit. The comparison type consists of all units modulo m.",
+          "reviewer": "site-review-hH5Jr7563aKSzZF7PDhkcjNIdrfc2GUve1xeWWW2BSY",
+          "scope": "This source review covers the individual-base interpretation of Conjecture 4.4 at every odd m ≥ 3. The fixed upstream result supplies the disproof of this interpretation.",
+          "source_statement": "Conjecture 4.4 in §4, printed p. 29, line 1467, states that E(m, 2) is the third most inefficient for odd m. The frozen formulation makes its ranking convention explicit."
+        },
+        "dependencies": "The target imports Mathlib.Data.ZMod.Basic. Its definitions build the conjecture using Mathlib residue rings, units and finite sets. TrureTuring appears in the independent disproof submission.",
+        "domains": "The modulus belongs to the natural numbers. The bases in the ranking are units of ZMod m and are evaluated through their underlying residues. The maximum ranges over all of ZMod m.",
+        "evidence": {
+          "audit_sha256": "389d62c7e3ce3aa2972d47df1a66e94eb5046112d71ce9ca8a64538142f7f5fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "947c0dc06f102e0cac0a6996a19053fc6e741d3d036a3630da74b0ae2a01b782"
+        },
+        "nonvacuity": "The assumptions hold at m=3 and m=17. For any unit base and any residue, a positive additive multiple of the unit realizes that residue, so every complexity minimum is defined.",
+        "preparer": "site-publication-c7c51f92fb9b24f180d7ce241bd35e282b3e1d3f",
+        "reviewer": "site-review-hH5Jr7563aKSzZF7PDhkcjNIdrfc2GUve1xeWWW2BSY",
+        "source_sha256": "594e93a138dc5e8c32a8c71745c4eab47cf4d2887c05d41431407e00f084c131",
+        "target_digest": "a354de2e96a2cd722c791b4333a54e5e62d6900be58fa8a26e2c0a65b5d90029"
+      },
       "source": {
         "authors": [
           "Aarya Kumar",
@@ -36,7 +60,7 @@
         "revision": "c7c51f92fb9b24f180d7ce241bd35e282b3e1d3f",
         "sha256": "594e93a138dc5e8c32a8c71745c4eab47cf4d2887c05d41431407e00f084c131"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a354de2e96a2cd722c791b4333a54e5e62d6900be58fa8a26e2c0a65b5d90029"
     }
   }
